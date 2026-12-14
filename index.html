@@ -268,49 +268,64 @@
     const FIREBASE_DB_URL = "https://pointage-boutique-b57c2-default-rtdb.firebaseio.com";
 
     // Planning hebdomadaire validé (0 = Dimanche, 1 = Lundi, ..., 6 = Samedi)
+    // Mis à jour selon le planning du 1 janv. 2026 : ouverture 09h00–19h30 (sam. à jeu.),
+    // vendredi 14h00–19h30, alternance du vendredi selon la parité de la semaine ISO.
     const WEEKLY_SCHEDULE = {
       6: { // Samedi
         label: "Samedi",
         morning: { name: "Mouloud", start: "09:00", end: "14:00" },
-        afternoon: { name: "Rayane", start: "14:00", end: "19:00" },
-        note: "Samedi — pas de 3 matins de suite pour Rayane"
+        afternoon: { name: "Rayane", start: "14:00", end: "19:30" },
+        note: "Samedi — matinée libre pour Rayane (évite 3 matins de suite)"
       },
       0: { // Dimanche
         label: "Dimanche",
         morning: { name: "Mouloud", start: "09:00", end: "14:00" },
-        afternoon: { name: "Rayane", start: "14:00", end: "19:00" },
-        note: "Dimanche — rythme standard"
+        afternoon: { name: "Rayane", start: "14:00", end: "19:30" },
+        note: "Dimanche — matinée libre Rayane, après-midi libre Mouloud"
       },
       1: { // Lundi
         label: "Lundi",
         morning: { name: "Rayane", start: "09:00", end: "14:00" },
-        afternoon: { name: "Mouloud", start: "14:00", end: "19:00" },
-        note: "Jour d'entraînement Rayane (libre dès 14h00)"
+        afternoon: { name: "Mouloud", start: "14:00", end: "19:30" },
+        note: "Rayane libre dès 14h00 (entraînement 1)"
       },
       2: { // Mardi
         label: "Mardi",
         morning: { name: "Mouloud", start: "09:00", end: "14:00" },
-        afternoon: { name: "Rayane", start: "14:00", end: "19:00" },
-        note: "Mardi — récupération matinée pour Rayane"
+        afternoon: { name: "Rayane", start: "14:00", end: "19:30" },
+        note: "Mardi — matinée libre de récupération pour Rayane"
       },
       3: { // Mercredi
         label: "Mercredi",
         morning: { name: "Rayane", start: "09:00", end: "14:00" },
-        afternoon: { name: "Mouloud", start: "14:00", end: "19:00" },
-        note: "Jour d'entraînement Rayane (libre dès 14h00)"
+        afternoon: { name: "Mouloud", start: "14:00", end: "19:30" },
+        note: "Rayane libre dès 14h00 (entraînement 2)"
       },
       4: { // Jeudi
         label: "Jeudi",
         morning: { name: "Rayane", start: "09:00", end: "14:00" },
-        afternoon: { name: "Mouloud", start: "14:00", end: "19:00" },
-        note: "Jour d'entraînement Rayane (libre dès 14h00)"
+        afternoon: { name: "Mouloud", start: "14:00", end: "19:30" },
+        note: "Rayane libre dès 14h00 (entraînement 3)"
       },
       5: { // Vendredi
-        label: "Vendredi (Soir)",
-        evening: { name: "Alternance (Rayane / Mouloud)", start: "15:00", end: "19:00" },
-        note: "Vendredi soir : 15h00 – 19h00 (alternance 1 semaine sur 2)"
+        label: "Vendredi",
+        note: "Vendredi : 14h00 – 19h30 (alternance 1 vendredi sur 2)"
       }
     };
+
+    // Calcule le numéro de semaine ISO 8601 pour déterminer l'alternance du vendredi
+    function getIsoWeekNumber(date) {
+      const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+      const dayNum = d.getUTCDay() || 7;
+      d.setUTCDate(d.getUTCDate() + 4 - dayNum);
+      const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+      return Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+    }
+
+    // Semaine impaire = Rayane assure le vendredi, semaine paire = Mouloud
+    function getFridayEmployee(date) {
+      return getIsoWeekNumber(date) % 2 === 1 ? "Rayane" : "Mouloud";
+    }
 
     let logs = [];
 
@@ -337,18 +352,27 @@
       const grid = document.getElementById('todayScheduleGrid');
 
       if (dayIndex === 5) {
-        // Vendredi soir
+        // Vendredi : alternance selon la parité de la semaine ISO
+        const weekNum = getIsoWeekNumber(now);
+        const isOddWeek = weekNum % 2 === 1;
+        const onDuty = getFridayEmployee(now);
+        const atRest = onDuty === "Rayane" ? "Mouloud" : "Rayane";
+
         grid.innerHTML = `
           <div class="col-span-1 md:col-span-2 bg-[var(--pending-soft)] border border-[var(--line)] rounded-lg p-4 flex items-center justify-between">
             <div>
-              <span class="text-xs font-semibold text-[var(--pending)]">Créneau vendredi soir</span>
-              <p class="font-display text-base font-semibold text-[var(--ink)] mt-0.5">15:00 – 19:00 (alternance Rayane / Mouloud)</p>
+              <span class="text-xs font-semibold text-[var(--pending)]">Vendredi · semaine ${isOddWeek ? 'impaire' : 'paire'} (S${weekNum})</span>
+              <p class="font-display text-base font-semibold text-[var(--ink)] mt-0.5">${onDuty} — 14:00 – 19:30 (${atRest} au repos)</p>
             </div>
-            <span class="text-xs font-semibold bg-[var(--card)] text-[var(--pending)] px-3 py-1 rounded-lg border border-[var(--line)]">4h00</span>
+            <span class="text-xs font-semibold bg-[var(--card)] text-[var(--pending)] px-3 py-1 rounded-lg border border-[var(--line)]">5h30</span>
           </div>
         `;
-        document.getElementById('rayaneShiftHint').textContent = "Vendredi soir : 15h00 – 19h00 (si votre semaine)";
-        document.getElementById('mouloudShiftHint').textContent = "Vendredi soir : 15h00 – 19h00 (si votre semaine)";
+        document.getElementById('rayaneShiftHint').textContent = onDuty === "Rayane"
+          ? "Vendredi : 14h00 – 19h30 (votre semaine)"
+          : "Vendredi : repos (semaine de Mouloud)";
+        document.getElementById('mouloudShiftHint').textContent = onDuty === "Mouloud"
+          ? "Vendredi : 14h00 – 19h30 (votre semaine)"
+          : "Vendredi : repos (semaine de Rayane)";
       } else {
         grid.innerHTML = `
           <div class="bg-[var(--line-soft)] border border-[var(--line)] rounded-lg p-4 flex items-center justify-between">
@@ -360,15 +384,15 @@
           </div>
           <div class="bg-[var(--line-soft)] border border-[var(--line)] rounded-lg p-4 flex items-center justify-between">
             <div>
-              <span class="text-xs font-semibold text-[var(--mouloud)]">Après-midi · 14:00 – 19:00</span>
+              <span class="text-xs font-semibold text-[var(--mouloud)]">Après-midi · 14:00 – 19:30</span>
               <p class="font-display text-base font-semibold text-[var(--ink)] mt-0.5">${sched.afternoon.name}</p>
             </div>
             <span class="text-xs font-semibold bg-[var(--card)] text-[var(--ink-soft)] px-3 py-1 rounded-lg border border-[var(--line)]">Relève &amp; fermeture</span>
           </div>
         `;
 
-        const rayaneShift = sched.morning.name === "Rayane" ? "Matin (09:00 – 14:00)" : "Après-midi (14:00 – 19:00)";
-        const mouloudShift = sched.morning.name === "Mouloud" ? "Matin (09:00 – 14:00)" : "Après-midi (14:00 – 19:00)";
+        const rayaneShift = sched.morning.name === "Rayane" ? "Matin (09:00 – 14:00)" : "Après-midi (14:00 – 19:30)";
+        const mouloudShift = sched.morning.name === "Mouloud" ? "Matin (09:00 – 14:00)" : "Après-midi (14:00 – 19:30)";
         document.getElementById('rayaneShiftHint').textContent = `Prévu : ${rayaneShift}`;
         document.getElementById('mouloudShiftHint').textContent = `Prévu : ${mouloudShift}`;
       }
@@ -429,16 +453,16 @@
       const totalMins = hour * 60 + mins;
       const day = now.getDay();
 
-      // Déterminer l'heure théorique la plus proche (09:00, 14:00 ou 15:00 vendredi)
+      // Déterminer l'heure théorique la plus proche (09:00 le matin, 14:00 l'après-midi et le vendredi)
       let targetMins = 9 * 60; // 09:00
       let shiftLabel = "Matin (09h–14h)";
 
       if (day === 5) {
-        targetMins = 15 * 60; // 15:00
-        shiftLabel = "Vendredi Soir (15h–19h)";
+        targetMins = 14 * 60; // 14:00
+        shiftLabel = "Vendredi (14h–19h30)";
       } else if (hour >= 12) {
         targetMins = 14 * 60; // 14:00
-        shiftLabel = "Après-midi (14h–19h)";
+        shiftLabel = "Après-midi (14h–19h30)";
       }
 
       const diff = totalMins - targetMins;
