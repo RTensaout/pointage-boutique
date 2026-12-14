@@ -5,65 +5,108 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pointage Boutique — Rayane & Mouloud</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: #f8fafc;
-      color: #0f172a;
+    :root {
+      --ink: #1c1812;
+      --ink-soft: #3a3327;
+      --paper: #f6f1e7;
+      --card: #fffdf8;
+      --line: #e6dcc8;
+      --line-soft: #efe7d6;
+      --muted: #8c8270;
+
+      --brass: #ad7f33;
+      --brass-soft: #f1e4c7;
+
+      --rayane: #473dc2;
+      --rayane-soft: #ecebfa;
+      --mouloud: #0d7a5a;
+      --mouloud-soft: #e6f5ee;
+
+      --success: #46813a;
+      --success-soft: #eaf2e4;
+      --danger: #a92a3c;
+      --danger-soft: #f8e9ec;
+      --pending: #ad6a1c;
+      --pending-soft: #f5ead4;
     }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--paper);
+      color: var(--ink);
+    }
+
+    .font-display {
+      font-family: 'Fraunces', serif;
+      font-optical-sizing: auto;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+
     .pulse-dot {
       animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
     }
     @keyframes pulse {
       0%, 100% { opacity: 1; }
-      50% { opacity: .4; }
+      50% { opacity: .35; }
     }
+
+    .stat-block + .stat-block {
+      border-left: 1px solid var(--line);
+    }
+
+    ::selection { background: var(--brass-soft); }
   </style>
 </head>
-<body class="min-h-screen pb-12">
+<body class="min-h-screen pb-14">
 
   <!-- Top Header -->
-  <header class="bg-slate-900 text-white shadow-lg sticky top-0 z-30">
-    <div class="max-w-5xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3">
+  <header class="bg-[var(--ink)] text-[var(--paper)] sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-5 py-4 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-indigo-500 flex items-center justify-center font-extrabold text-lg shadow-md">
+        <div class="w-11 h-11 rounded-lg bg-[var(--brass)] flex items-center justify-center font-display font-semibold text-xl text-[var(--ink)]">
           P
         </div>
         <div>
-          <h1 class="text-lg font-bold leading-tight">Pointage Boutique</h1>
-          <p class="text-xs text-slate-400">Rayane & Mouloud • Synchronisation Temps Réel</p>
+          <h1 class="font-display text-xl font-semibold leading-tight">Pointage Boutique</h1>
+          <p class="text-xs text-white/50">Rayane &amp; Mouloud · synchronisation en direct</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-3">
+      <div class="flex items-center gap-4">
         <!-- Sync Status -->
-        <div id="syncStatus" class="flex items-center gap-2 bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-full text-xs font-medium">
-          <span id="syncDot" class="w-2.5 h-2.5 rounded-full bg-amber-400 pulse-dot"></span>
+        <div id="syncStatus" class="flex items-center gap-2 border border-white/15 px-3 py-1.5 rounded-full text-xs font-medium text-white/80">
+          <span id="syncDot" class="w-2 h-2 rounded-full bg-[var(--pending)] pulse-dot"></span>
           <span id="syncText">Connexion...</span>
         </div>
 
         <!-- Live Clock -->
         <div class="text-right hidden sm:block">
-          <div id="liveClock" class="text-lg font-extrabold tracking-tight text-indigo-300">--:--:--</div>
-          <div id="liveDate" class="text-xs text-slate-400 capitalize">Chargement...</div>
+          <div id="liveClock" class="font-display tabular text-2xl font-semibold tracking-tight text-[var(--brass)]">--:--:--</div>
+          <div id="liveDate" class="text-xs text-white/50">Chargement...</div>
         </div>
       </div>
     </div>
     <!-- Mobile Clock Bar -->
-    <div class="sm:hidden bg-slate-800/80 px-4 py-2 flex justify-between items-center text-xs border-t border-slate-700/70">
-      <span id="liveDateMobile" class="text-slate-300 capitalize">Chargement...</span>
-      <span id="liveClockMobile" class="font-bold text-indigo-300 text-sm">--:--:--</span>
+    <div class="sm:hidden bg-black/20 px-5 py-2 flex justify-between items-center text-xs border-t border-white/10">
+      <span id="liveDateMobile" class="text-white/60">Chargement...</span>
+      <span id="liveClockMobile" class="font-display tabular font-semibold text-[var(--brass)] text-sm">--:--:--</span>
     </div>
   </header>
 
-  <main class="max-w-5xl mx-auto px-4 pt-6 space-y-6">
+  <main class="max-w-5xl mx-auto px-5 pt-7 space-y-7">
 
     <!-- Today's Schedule Banner -->
-    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+    <section class="bg-[var(--card)] rounded-xl border border-[var(--line)] p-5">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-        <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500">Planning prévu aujourd'hui</h2>
-        <span id="dayBadge" class="px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700">
+        <h2 class="font-display text-base font-semibold text-[var(--ink)]">Planning prévu aujourd'hui</h2>
+        <span id="dayBadge" class="px-3 py-1 rounded-full text-xs font-medium bg-[var(--brass-soft)] text-[var(--brass)]">
           --
         </span>
       </div>
@@ -73,73 +116,73 @@
     </section>
 
     <!-- Employee Pointage Cards -->
-    <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-5">
 
       <!-- RAYANE CARD -->
-      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col justify-between">
+      <div class="bg-[var(--card)] rounded-xl border border-[var(--line)] overflow-hidden flex flex-col justify-between">
         <div class="p-6">
           <div class="flex items-center justify-between mb-4">
             <div class="flex items-center gap-3">
-              <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center font-extrabold text-xl">
+              <div class="w-12 h-12 rounded-lg bg-[var(--rayane-soft)] text-[var(--rayane)] flex items-center justify-center font-display font-semibold text-xl">
                 R
               </div>
               <div>
-                <h3 class="text-xl font-extrabold text-slate-900">Rayane</h3>
-                <p id="rayaneShiftHint" class="text-xs font-medium text-slate-500">Créneau du jour : --</p>
+                <h3 class="font-display text-lg font-semibold text-[var(--ink)]">Rayane</h3>
+                <p id="rayaneShiftHint" class="text-xs text-[var(--muted)]">Créneau du jour : --</p>
               </div>
             </div>
-            <span id="rayaneStatusBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-600">
+            <span id="rayaneStatusBadge" class="px-3 py-1 rounded-full text-xs font-semibold bg-[var(--line-soft)] text-[var(--muted)]">
               Hors poste
             </span>
           </div>
 
-          <div id="rayaneActiveInfo" class="bg-slate-50 rounded-xl p-4 border border-slate-100 mb-5 text-sm text-slate-600">
+          <div id="rayaneActiveInfo" class="bg-[var(--line-soft)] rounded-lg p-4 border border-[var(--line)] mb-5 text-sm text-[var(--ink-soft)]">
             Aucun pointage actif pour le moment.
           </div>
         </div>
 
         <div class="px-6 pb-6 flex gap-3">
           <button onclick="handleClockIn('Rayane')" id="btnInRayane"
-            class="flex-1 bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-bold py-3.5 px-4 rounded-xl shadow-sm transition flex items-center justify-center gap-2 cursor-pointer">
+            class="flex-1 bg-[var(--rayane)] hover:brightness-110 active:scale-[0.99] text-white font-semibold py-3.5 px-4 rounded-lg transition flex items-center justify-center gap-2 cursor-pointer">
             <span>▶</span> Pointer Entrée
           </button>
           <button onclick="handleClockOut('Rayane')" id="btnOutRayane" disabled
-            class="flex-1 bg-slate-100 text-slate-400 font-bold py-3.5 px-4 rounded-xl transition flex items-center justify-center gap-2 cursor-not-allowed">
+            class="flex-1 bg-[var(--line-soft)] text-[var(--muted)] font-semibold py-3.5 px-4 rounded-lg transition flex items-center justify-center gap-2 cursor-not-allowed">
             <span>⏹</span> Pointer Sortie
           </button>
         </div>
       </div>
 
       <!-- MOULOUD CARD -->
-      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col justify-between">
+      <div class="bg-[var(--card)] rounded-xl border border-[var(--line)] overflow-hidden flex flex-col justify-between">
         <div class="p-6">
           <div class="flex items-center justify-between mb-4">
             <div class="flex items-center gap-3">
-              <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-extrabold text-xl">
+              <div class="w-12 h-12 rounded-lg bg-[var(--mouloud-soft)] text-[var(--mouloud)] flex items-center justify-center font-display font-semibold text-xl">
                 M
               </div>
               <div>
-                <h3 class="text-xl font-extrabold text-slate-900">Mouloud</h3>
-                <p id="mouloudShiftHint" class="text-xs font-medium text-slate-500">Créneau du jour : --</p>
+                <h3 class="font-display text-lg font-semibold text-[var(--ink)]">Mouloud</h3>
+                <p id="mouloudShiftHint" class="text-xs text-[var(--muted)]">Créneau du jour : --</p>
               </div>
             </div>
-            <span id="mouloudStatusBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-600">
+            <span id="mouloudStatusBadge" class="px-3 py-1 rounded-full text-xs font-semibold bg-[var(--line-soft)] text-[var(--muted)]">
               Hors poste
             </span>
           </div>
 
-          <div id="mouloudActiveInfo" class="bg-slate-50 rounded-xl p-4 border border-slate-100 mb-5 text-sm text-slate-600">
+          <div id="mouloudActiveInfo" class="bg-[var(--line-soft)] rounded-lg p-4 border border-[var(--line)] mb-5 text-sm text-[var(--ink-soft)]">
             Aucun pointage actif pour le moment.
           </div>
         </div>
 
         <div class="px-6 pb-6 flex gap-3">
           <button onclick="handleClockIn('Mouloud')" id="btnInMouloud"
-            class="flex-1 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold py-3.5 px-4 rounded-xl shadow-sm transition flex items-center justify-center gap-2 cursor-pointer">
+            class="flex-1 bg-[var(--mouloud)] hover:brightness-110 active:scale-[0.99] text-white font-semibold py-3.5 px-4 rounded-lg transition flex items-center justify-center gap-2 cursor-pointer">
             <span>▶</span> Pointer Entrée
           </button>
           <button onclick="handleClockOut('Mouloud')" id="btnOutMouloud" disabled
-            class="flex-1 bg-slate-100 text-slate-400 font-bold py-3.5 px-4 rounded-xl transition flex items-center justify-center gap-2 cursor-not-allowed">
+            class="flex-1 bg-[var(--line-soft)] text-[var(--muted)] font-semibold py-3.5 px-4 rounded-lg transition flex items-center justify-center gap-2 cursor-not-allowed">
             <span>⏹</span> Pointer Sortie
           </button>
         </div>
@@ -148,41 +191,41 @@
     </section>
 
     <!-- Summary Stats -->
-    <section class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-        <p class="text-xs text-slate-500 font-medium">Pointages aujourd'hui</p>
-        <p id="statTodayCount" class="text-2xl font-extrabold text-slate-900 mt-1">0</p>
+    <section class="bg-[var(--card)] rounded-xl border border-[var(--line)] grid grid-cols-2 sm:grid-cols-4">
+      <div class="stat-block p-4">
+        <p class="text-xs text-[var(--muted)]">Pointages aujourd'hui</p>
+        <p id="statTodayCount" class="font-display text-2xl font-semibold text-[var(--ink)] mt-1">0</p>
       </div>
-      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-        <p class="text-xs text-slate-500 font-medium">Heures Rayane (Ce mois)</p>
-        <p id="statRayaneHours" class="text-2xl font-extrabold text-indigo-600 mt-1">0h 00m</p>
+      <div class="stat-block p-4">
+        <p class="text-xs text-[var(--muted)]">Heures Rayane (ce mois)</p>
+        <p id="statRayaneHours" class="font-display text-2xl font-semibold text-[var(--rayane)] mt-1">0h 00m</p>
       </div>
-      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-        <p class="text-xs text-slate-500 font-medium">Heures Mouloud (Ce mois)</p>
-        <p id="statMouloudHours" class="text-2xl font-extrabold text-emerald-600 mt-1">0h 00m</p>
+      <div class="stat-block p-4">
+        <p class="text-xs text-[var(--muted)]">Heures Mouloud (ce mois)</p>
+        <p id="statMouloudHours" class="font-display text-2xl font-semibold text-[var(--mouloud)] mt-1">0h 00m</p>
       </div>
-      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-        <p class="text-xs text-slate-500 font-medium">Total Enregistrements</p>
-        <p id="statTotalLogs" class="text-2xl font-extrabold text-slate-900 mt-1">0</p>
+      <div class="stat-block p-4">
+        <p class="text-xs text-[var(--muted)]">Total enregistrements</p>
+        <p id="statTotalLogs" class="font-display text-2xl font-semibold text-[var(--ink)] mt-1">0</p>
       </div>
     </section>
 
     <!-- History Table -->
-    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-      <div class="p-5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-4">
+    <section class="bg-[var(--card)] rounded-xl border border-[var(--line)] overflow-hidden">
+      <div class="p-5 border-b border-[var(--line)] flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 class="text-lg font-extrabold text-slate-900">Historique des pointages</h2>
-          <p class="text-xs text-slate-500">Partagé automatiquement entre les téléphones de Rayane et Mouloud</p>
+          <h2 class="font-display text-base font-semibold text-[var(--ink)]">Historique des pointages</h2>
+          <p class="text-xs text-[var(--muted)]">Partagé automatiquement entre les téléphones de Rayane et Mouloud</p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-          <select id="filterEmployee" onchange="renderHistory()" class="text-sm border border-slate-300 rounded-xl px-3 py-2 bg-white font-medium text-slate-700">
-            <option value="ALL">Tous (Rayane & Mouloud)</option>
+          <select id="filterEmployee" onchange="renderHistory()" class="text-sm border border-[var(--line)] rounded-lg px-3 py-2 bg-[var(--card)] font-medium text-[var(--ink-soft)]">
+            <option value="ALL">Tous (Rayane &amp; Mouloud)</option>
             <option value="Rayane">Rayane uniquement</option>
             <option value="Mouloud">Mouloud uniquement</option>
           </select>
 
-          <button onclick="exportCSV()" class="text-sm bg-slate-900 hover:bg-slate-800 text-white font-semibold px-4 py-2 rounded-xl transition cursor-pointer">
+          <button onclick="exportCSV()" class="text-sm bg-[var(--ink)] hover:bg-[var(--ink-soft)] text-white font-semibold px-4 py-2 rounded-lg transition cursor-pointer">
             ⬇ Exporter Excel (CSV)
           </button>
         </div>
@@ -191,20 +234,20 @@
       <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse">
           <thead>
-            <tr class="bg-slate-50 border-b border-slate-200 text-xs uppercase tracking-wider text-slate-500">
-              <th class="py-3.5 px-4 font-bold">Date</th>
-              <th class="py-3.5 px-4 font-bold">Employé</th>
-              <th class="py-3.5 px-4 font-bold">Créneau</th>
-              <th class="py-3.5 px-4 font-bold">Entrée</th>
-              <th class="py-3.5 px-4 font-bold">Sortie</th>
-              <th class="py-3.5 px-4 font-bold">Durée</th>
-              <th class="py-3.5 px-4 font-bold">Ponctualité</th>
-              <th class="py-3.5 px-4 font-bold text-right">Action</th>
+            <tr class="bg-[var(--line-soft)] border-b border-[var(--line)] text-xs text-[var(--muted)]">
+              <th class="py-3.5 px-4 font-semibold">Date</th>
+              <th class="py-3.5 px-4 font-semibold">Employé</th>
+              <th class="py-3.5 px-4 font-semibold">Créneau</th>
+              <th class="py-3.5 px-4 font-semibold">Entrée</th>
+              <th class="py-3.5 px-4 font-semibold">Sortie</th>
+              <th class="py-3.5 px-4 font-semibold">Durée</th>
+              <th class="py-3.5 px-4 font-semibold">Ponctualité</th>
+              <th class="py-3.5 px-4 font-semibold text-right">Action</th>
             </tr>
           </thead>
-          <tbody id="historyTableBody" class="divide-y divide-slate-100 text-sm">
+          <tbody id="historyTableBody" class="divide-y divide-[var(--line-soft)] text-sm">
             <tr>
-              <td colspan="8" class="py-8 text-center text-slate-400">Chargement des pointages...</td>
+              <td colspan="8" class="py-8 text-center text-[var(--muted)]">Chargement des pointages...</td>
             </tr>
           </tbody>
         </table>
@@ -214,7 +257,7 @@
   </main>
 
   <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-5 right-5 bg-slate-900 text-white px-5 py-3 rounded-xl shadow-xl text-sm font-semibold transform translate-y-20 opacity-0 transition-all duration-300 z-50">
+  <div id="toast" class="fixed bottom-5 right-5 bg-[var(--ink)] text-white px-5 py-3 rounded-lg shadow-xl text-sm font-semibold transform translate-y-20 opacity-0 transition-all duration-300 z-50">
     Message
   </div>
 
@@ -230,13 +273,13 @@
         label: "Samedi",
         morning: { name: "Mouloud", start: "09:00", end: "14:00" },
         afternoon: { name: "Rayane", start: "14:00", end: "19:00" },
-        note: "Samedi — Pas de 3 matins de suite pour Rayane"
+        note: "Samedi — pas de 3 matins de suite pour Rayane"
       },
       0: { // Dimanche
         label: "Dimanche",
         morning: { name: "Mouloud", start: "09:00", end: "14:00" },
         afternoon: { name: "Rayane", start: "14:00", end: "19:00" },
-        note: "Dimanche — Rythme standard"
+        note: "Dimanche — rythme standard"
       },
       1: { // Lundi
         label: "Lundi",
@@ -248,7 +291,7 @@
         label: "Mardi",
         morning: { name: "Mouloud", start: "09:00", end: "14:00" },
         afternoon: { name: "Rayane", start: "14:00", end: "19:00" },
-        note: "Mardi — Récupération matinée pour Rayane"
+        note: "Mardi — récupération matinée pour Rayane"
       },
       3: { // Mercredi
         label: "Mercredi",
@@ -296,31 +339,31 @@
       if (dayIndex === 5) {
         // Vendredi soir
         grid.innerHTML = `
-          <div class="col-span-1 md:col-span-2 bg-amber-50 border border-amber-200 rounded-xl p-4 flex items-center justify-between">
+          <div class="col-span-1 md:col-span-2 bg-[var(--pending-soft)] border border-[var(--line)] rounded-lg p-4 flex items-center justify-between">
             <div>
-              <span class="text-xs font-bold uppercase text-amber-700">Créneau Vendredi Soir</span>
-              <p class="text-base font-extrabold text-slate-900 mt-0.5">15:00 – 19:00 (Alternance Rayane / Mouloud)</p>
+              <span class="text-xs font-semibold text-[var(--pending)]">Créneau vendredi soir</span>
+              <p class="font-display text-base font-semibold text-[var(--ink)] mt-0.5">15:00 – 19:00 (alternance Rayane / Mouloud)</p>
             </div>
-            <span class="text-xs font-semibold bg-white text-amber-800 px-3 py-1 rounded-lg border border-amber-200">4h00</span>
+            <span class="text-xs font-semibold bg-[var(--card)] text-[var(--pending)] px-3 py-1 rounded-lg border border-[var(--line)]">4h00</span>
           </div>
         `;
         document.getElementById('rayaneShiftHint').textContent = "Vendredi soir : 15h00 – 19h00 (si votre semaine)";
         document.getElementById('mouloudShiftHint').textContent = "Vendredi soir : 15h00 – 19h00 (si votre semaine)";
       } else {
         grid.innerHTML = `
-          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex items-center justify-between">
+          <div class="bg-[var(--line-soft)] border border-[var(--line)] rounded-lg p-4 flex items-center justify-between">
             <div>
-              <span class="text-xs font-bold uppercase text-indigo-600">Matin • 09:00 – 14:00</span>
-              <p class="text-base font-extrabold text-slate-900 mt-0.5">${sched.morning.name}</p>
+              <span class="text-xs font-semibold text-[var(--rayane)]">Matin · 09:00 – 14:00</span>
+              <p class="font-display text-base font-semibold text-[var(--ink)] mt-0.5">${sched.morning.name}</p>
             </div>
-            <span class="text-xs font-semibold bg-white text-slate-700 px-3 py-1 rounded-lg border border-slate-200">Ouverture</span>
+            <span class="text-xs font-semibold bg-[var(--card)] text-[var(--ink-soft)] px-3 py-1 rounded-lg border border-[var(--line)]">Ouverture</span>
           </div>
-          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex items-center justify-between">
+          <div class="bg-[var(--line-soft)] border border-[var(--line)] rounded-lg p-4 flex items-center justify-between">
             <div>
-              <span class="text-xs font-bold uppercase text-emerald-600">Après-midi • 14:00 – 19:00</span>
-              <p class="text-base font-extrabold text-slate-900 mt-0.5">${sched.afternoon.name}</p>
+              <span class="text-xs font-semibold text-[var(--mouloud)]">Après-midi · 14:00 – 19:00</span>
+              <p class="font-display text-base font-semibold text-[var(--ink)] mt-0.5">${sched.afternoon.name}</p>
             </div>
-            <span class="text-xs font-semibold bg-white text-slate-700 px-3 py-1 rounded-lg border border-slate-200">Relève & Fermeture</span>
+            <span class="text-xs font-semibold bg-[var(--card)] text-[var(--ink-soft)] px-3 py-1 rounded-lg border border-[var(--line)]">Relève &amp; fermeture</span>
           </div>
         `;
 
@@ -339,9 +382,9 @@
       const txt = document.getElementById('syncText');
       txt.textContent = label;
       if (ok) {
-        dot.className = "w-2.5 h-2.5 rounded-full bg-emerald-400 pulse-dot";
+        dot.className = "w-2 h-2 rounded-full bg-[var(--success)] pulse-dot";
       } else {
-        dot.className = "w-2.5 h-2.5 rounded-full bg-rose-500";
+        dot.className = "w-2 h-2 rounded-full bg-[var(--danger)]";
       }
     }
 
@@ -514,24 +557,24 @@
 
       if (active) {
         badge.textContent = "🟢 En poste";
-        badge.className = "px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800";
+        badge.className = "px-3 py-1 rounded-full text-xs font-semibold bg-[var(--success-soft)] text-[var(--success)]";
         info.innerHTML = `
           <div class="flex items-center justify-between">
-            <span class="font-bold text-slate-900">Pointé le ${active.dateFormatted}</span>
-            <span class="text-xs font-bold px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-700">${active.punctuality}</span>
+            <span class="font-semibold text-[var(--ink)]">Pointé le ${active.dateFormatted}</span>
+            <span class="text-xs font-semibold px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--line)] text-[var(--ink-soft)]">${active.punctuality}</span>
           </div>
-          <p class="mt-1 text-slate-700">Arrivée enregistrée à <strong class="text-slate-900">${active.timeIn}</strong> (${active.shiftLabel})</p>
+          <p class="mt-1 text-[var(--ink-soft)]">Arrivée enregistrée à <strong class="text-[var(--ink)]">${active.timeIn}</strong> (${active.shiftLabel})</p>
         `;
-        info.className = "bg-emerald-50/70 rounded-xl p-4 border border-emerald-200 mb-5 text-sm";
+        info.className = "bg-[var(--success-soft)] rounded-lg p-4 border border-[var(--success-soft)] mb-5 text-sm";
 
         btnIn.disabled = true;
-        btnIn.className = "flex-1 bg-slate-100 text-slate-400 font-bold py-3.5 px-4 rounded-xl flex items-center justify-center gap-2 cursor-not-allowed";
+        btnIn.className = "flex-1 bg-[var(--line-soft)] text-[var(--muted)] font-semibold py-3.5 px-4 rounded-lg flex items-center justify-center gap-2 cursor-not-allowed";
 
         btnOut.disabled = false;
-        btnOut.className = "flex-1 bg-rose-600 hover:bg-rose-700 active:scale-[0.99] text-white font-bold py-3.5 px-4 rounded-xl shadow-sm transition flex items-center justify-center gap-2 cursor-pointer";
+        btnOut.className = "flex-1 bg-[var(--danger)] hover:brightness-110 active:scale-[0.99] text-white font-semibold py-3.5 px-4 rounded-lg transition flex items-center justify-center gap-2 cursor-pointer";
       } else {
         badge.textContent = "Hors poste";
-        badge.className = "px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-600";
+        badge.className = "px-3 py-1 rounded-full text-xs font-semibold bg-[var(--line-soft)] text-[var(--muted)]";
 
         // Chercher le dernier pointage terminé aujourd'hui
         const todayIso = new Date().toISOString().split('T')[0];
@@ -542,15 +585,15 @@
         } else {
           info.textContent = "Aucun pointage actif pour le moment.";
         }
-        info.className = "bg-slate-50 rounded-xl p-4 border border-slate-100 mb-5 text-sm text-slate-600";
+        info.className = "bg-[var(--line-soft)] rounded-lg p-4 border border-[var(--line)] mb-5 text-sm text-[var(--ink-soft)]";
 
         btnIn.disabled = false;
         btnIn.className = isRayane
-          ? "flex-1 bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-bold py-3.5 px-4 rounded-xl shadow-sm transition flex items-center justify-center gap-2 cursor-pointer"
-          : "flex-1 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold py-3.5 px-4 rounded-xl shadow-sm transition flex items-center justify-center gap-2 cursor-pointer";
+          ? "flex-1 bg-[var(--rayane)] hover:brightness-110 active:scale-[0.99] text-white font-semibold py-3.5 px-4 rounded-lg transition flex items-center justify-center gap-2 cursor-pointer"
+          : "flex-1 bg-[var(--mouloud)] hover:brightness-110 active:scale-[0.99] text-white font-semibold py-3.5 px-4 rounded-lg transition flex items-center justify-center gap-2 cursor-pointer";
 
         btnOut.disabled = true;
-        btnOut.className = "flex-1 bg-slate-100 text-slate-400 font-bold py-3.5 px-4 rounded-xl flex items-center justify-center gap-2 cursor-not-allowed";
+        btnOut.className = "flex-1 bg-[var(--line-soft)] text-[var(--muted)] font-semibold py-3.5 px-4 rounded-lg flex items-center justify-center gap-2 cursor-not-allowed";
       }
     }
 
@@ -582,7 +625,7 @@
       if (filtered.length === 0) {
         tbody.innerHTML = `
           <tr>
-            <td colspan="8" class="py-8 text-center text-slate-400">Aucun pointage enregistré pour le moment.</td>
+            <td colspan="8" class="py-8 text-center text-[var(--muted)]">Aucun pointage enregistré pour le moment.</td>
           </tr>
         `;
         return;
@@ -590,32 +633,32 @@
 
       tbody.innerHTML = filtered.map(item => {
         const empBadge = item.employee === 'Rayane'
-          ? `<span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-50 text-indigo-700">Rayane</span>`
-          : `<span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-700">Mouloud</span>`;
+          ? `<span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-[var(--rayane-soft)] text-[var(--rayane)]">Rayane</span>`
+          : `<span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-[var(--mouloud-soft)] text-[var(--mouloud)]">Mouloud</span>`;
 
         const isLate = item.punctuality && item.punctuality.startsWith('Retard');
         const puncBadge = isLate
-          ? `<span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-rose-50 text-rose-700">${item.punctuality}</span>`
-          : `<span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700">${item.punctuality || "À l'heure"}</span>`;
+          ? `<span class="px-2.5 py-1 rounded-md text-xs font-medium bg-[var(--danger-soft)] text-[var(--danger)]">${item.punctuality}</span>`
+          : `<span class="px-2.5 py-1 rounded-md text-xs font-medium bg-[var(--success-soft)] text-[var(--success)]">${item.punctuality || "À l'heure"}</span>`;
 
         const outDisplay = item.timeOut
-          ? `<span class="font-bold text-slate-900">${item.timeOut}</span>`
-          : `<span class="text-xs font-bold text-amber-600 bg-amber-50 px-2 py-1 rounded">En cours...</span>`;
+          ? `<span class="font-semibold text-[var(--ink)]">${item.timeOut}</span>`
+          : `<span class="text-xs font-semibold text-[var(--pending)] bg-[var(--pending-soft)] px-2 py-1 rounded">En cours...</span>`;
 
         const durDisplay = item.timeOut ? formatMinutes(item.durationMinutes) : '--';
 
         return `
-          <tr class="hover:bg-slate-50/80 transition">
-            <td class="py-3.5 px-4 font-semibold text-slate-800 whitespace-nowrap">${item.dateFormatted}</td>
+          <tr class="hover:bg-[var(--line-soft)]/70 transition">
+            <td class="py-3.5 px-4 font-medium text-[var(--ink-soft)] whitespace-nowrap">${item.dateFormatted}</td>
             <td class="py-3.5 px-4 whitespace-nowrap">${empBadge}</td>
-            <td class="py-3.5 px-4 text-slate-600 whitespace-nowrap">${item.shiftLabel}</td>
-            <td class="py-3.5 px-4 font-bold text-slate-900 whitespace-nowrap">${item.timeIn}</td>
+            <td class="py-3.5 px-4 text-[var(--muted)] whitespace-nowrap">${item.shiftLabel}</td>
+            <td class="py-3.5 px-4 font-semibold text-[var(--ink)] whitespace-nowrap">${item.timeIn}</td>
             <td class="py-3.5 px-4 whitespace-nowrap">${outDisplay}</td>
-            <td class="py-3.5 px-4 font-medium text-slate-700 whitespace-nowrap">${durDisplay}</td>
+            <td class="py-3.5 px-4 font-medium text-[var(--ink-soft)] whitespace-nowrap">${durDisplay}</td>
             <td class="py-3.5 px-4 whitespace-nowrap">${puncBadge}</td>
             <td class="py-3.5 px-4 text-right whitespace-nowrap">
               <button onclick="deleteLog('${item.firebaseKey}', '${item.employee}', '${item.dateFormatted}')"
-                class="text-xs text-slate-400 hover:text-rose-600 font-semibold px-2 py-1 rounded transition cursor-pointer" title="Supprimer">
+                class="text-xs text-[var(--muted)] hover:text-[var(--danger)] font-semibold px-2 py-1 rounded transition cursor-pointer" title="Supprimer">
                 Supprimer
               </button>
             </td>
