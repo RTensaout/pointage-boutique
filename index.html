@@ -197,15 +197,15 @@
         <p id="statTodayCount" class="font-display text-2xl font-semibold text-[var(--ink)] mt-1">0</p>
       </div>
       <div class="stat-block p-4">
-        <p class="text-xs text-[var(--muted)]">Heures Rayane (ce mois)</p>
+        <p id="labelRayaneHours" class="text-xs text-[var(--muted)]">Heures Rayane (ce mois)</p>
         <p id="statRayaneHours" class="font-display text-2xl font-semibold text-[var(--rayane)] mt-1">0h 00m</p>
       </div>
       <div class="stat-block p-4">
-        <p class="text-xs text-[var(--muted)]">Heures Mouloud (ce mois)</p>
+        <p id="labelMouloudHours" class="text-xs text-[var(--muted)]">Heures Mouloud (ce mois)</p>
         <p id="statMouloudHours" class="font-display text-2xl font-semibold text-[var(--mouloud)] mt-1">0h 00m</p>
       </div>
       <div class="stat-block p-4">
-        <p class="text-xs text-[var(--muted)]">Total enregistrements</p>
+        <p id="labelTotalLogs" class="text-xs text-[var(--muted)]">Total enregistrements (filtre actif)</p>
         <p id="statTotalLogs" class="font-display text-2xl font-semibold text-[var(--ink)] mt-1">0</p>
       </div>
     </section>
@@ -219,14 +219,18 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-          <select id="filterEmployee" onchange="renderHistory()" class="text-sm border border-[var(--line)] rounded-lg px-3 py-2 bg-[var(--card)] font-medium text-[var(--ink-soft)]">
+          <select id="filterMonth" onchange="updateStats(); renderHistory();" class="text-sm border border-[var(--line)] rounded-lg px-3 py-2 bg-[var(--card)] font-medium text-[var(--ink-soft)]">
+            <option value="ALL">Tous les mois</option>
+          </select>
+
+          <select id="filterEmployee" onchange="updateStats(); renderHistory();" class="text-sm border border-[var(--line)] rounded-lg px-3 py-2 bg-[var(--card)] font-medium text-[var(--ink-soft)]">
             <option value="ALL">Tous (Rayane &amp; Mouloud)</option>
             <option value="Rayane">Rayane uniquement</option>
             <option value="Mouloud">Mouloud uniquement</option>
           </select>
 
           <button onclick="exportCSV()" class="text-sm bg-[var(--ink)] hover:bg-[var(--ink-soft)] text-white font-semibold px-4 py-2 rounded-lg transition cursor-pointer">
-            ⬇ Exporter Excel (CSV)
+            ⬇ Exporter (CSV)
           </button>
         </div>
       </div>
@@ -621,35 +625,82 @@
       }
     }
 
+    // =========================================================================
+    // FILTRE PAR MOIS & PAR EMPLOYÉ (HISTORIQUE + EXPORT)
+    // =========================================================================
+    let monthFilterInitialized = false;
+
+    function getMonthLabel(monthValue) {
+      const [y, m] = monthValue.split('-').map(Number);
+      const d = new Date(y, m - 1, 1);
+      const label = d.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
+      return label.charAt(0).toUpperCase() + label.slice(1);
+    }
+
+    function populateMonthFilter() {
+      const select = document.getElementById('filterMonth');
+      const previousValue = select.value;
+      const nowIso = new Date().toISOString().slice(0, 7);
+
+      const months = new Set([nowIso]);
+      logs.forEach(l => { if (l.dateIso) months.add(l.dateIso.slice(0, 7)); });
+      const sortedMonths = Array.from(months).sort().reverse();
+
+      select.innerHTML = '<option value="ALL">Tous les mois</option>'
+        + sortedMonths.map(m => `<option value="${m}">${getMonthLabel(m)}</option>`).join('');
+
+      if (!monthFilterInitialized) {
+        select.value = nowIso; // Par défaut : mois en cours
+        monthFilterInitialized = true;
+      } else {
+        select.value = (sortedMonths.includes(previousValue) || previousValue === 'ALL') ? previousValue : 'ALL';
+      }
+    }
+
+    function getFilteredLogs() {
+      const employeeFilter = document.getElementById('filterEmployee').value;
+      const monthFilter = document.getElementById('filterMonth').value;
+
+      return logs.filter(l => {
+        const matchesEmployee = employeeFilter === 'ALL' || l.employee === employeeFilter;
+        const matchesMonth = monthFilter === 'ALL' || (l.dateIso && l.dateIso.startsWith(monthFilter));
+        return matchesEmployee && matchesMonth;
+      });
+    }
+
     function updateStats() {
       const now = new Date();
       const todayIso = now.toISOString().split('T')[0];
-      const currentMonthPrefix = todayIso.slice(0, 7); // YYYY-MM
+      const monthFilter = document.getElementById('filterMonth').value;
+      const matchesMonth = (l) => monthFilter === 'ALL' || (l.dateIso && l.dateIso.startsWith(monthFilter));
 
       const todayCount = logs.filter(l => l.dateIso === todayIso).length;
       const rayaneMins = logs
-        .filter(l => l.employee === 'Rayane' && l.dateIso.startsWith(currentMonthPrefix))
+        .filter(l => l.employee === 'Rayane' && matchesMonth(l))
         .reduce((acc, l) => acc + (l.durationMinutes || 0), 0);
       const mouloudMins = logs
-        .filter(l => l.employee === 'Mouloud' && l.dateIso.startsWith(currentMonthPrefix))
+        .filter(l => l.employee === 'Mouloud' && matchesMonth(l))
         .reduce((acc, l) => acc + (l.durationMinutes || 0), 0);
 
       document.getElementById('statTodayCount').textContent = todayCount;
       document.getElementById('statRayaneHours').textContent = formatMinutes(rayaneMins);
       document.getElementById('statMouloudHours').textContent = formatMinutes(mouloudMins);
-      document.getElementById('statTotalLogs').textContent = logs.length;
+
+      const monthLabel = monthFilter === 'ALL' ? 'toutes périodes' : getMonthLabel(monthFilter);
+      document.getElementById('labelRayaneHours').textContent = `Heures Rayane (${monthLabel})`;
+      document.getElementById('labelMouloudHours').textContent = `Heures Mouloud (${monthLabel})`;
+
+      document.getElementById('statTotalLogs').textContent = getFilteredLogs().length;
     }
 
     function renderHistory() {
-      const filter = document.getElementById('filterEmployee').value;
       const tbody = document.getElementById('historyTableBody');
-
-      const filtered = filter === 'ALL' ? logs : logs.filter(l => l.employee === filter);
+      const filtered = getFilteredLogs();
 
       if (filtered.length === 0) {
         tbody.innerHTML = `
           <tr>
-            <td colspan="8" class="py-8 text-center text-[var(--muted)]">Aucun pointage enregistré pour le moment.</td>
+            <td colspan="8" class="py-8 text-center text-[var(--muted)]">Aucun pointage pour cette période.</td>
           </tr>
         `;
         return;
@@ -692,6 +743,7 @@
     }
 
     function updateUI() {
+      populateMonthFilter();
       updateEmployeeCard('Rayane');
       updateEmployeeCard('Mouloud');
       updateStats();
@@ -699,12 +751,13 @@
     }
 
     function exportCSV() {
-      if (logs.length === 0) {
-        showToast("Aucune donnée à exporter.");
+      const filtered = getFilteredLogs();
+      if (filtered.length === 0) {
+        showToast("Aucune donnée à exporter pour ce filtre.");
         return;
       }
       const headers = ["Date", "Employé", "Créneau", "Heure Entrée", "Heure Sortie", "Durée (min)", "Ponctualité"];
-      const rows = logs.map(l => [
+      const rows = filtered.map(l => [
         `"${l.dateFormatted}"`,
         `"${l.employee}"`,
         `"${l.shiftLabel}"`,
@@ -719,12 +772,18 @@
         + rows.map(e => e.join(";")).join("\n");
 
       const encodedUri = encodeURI(csvContent);
+      const employeeFilter = document.getElementById('filterEmployee').value;
+      const monthFilter = document.getElementById('filterMonth').value;
+      const empPart = employeeFilter === 'ALL' ? 'tous' : employeeFilter.toLowerCase();
+      const monthPart = monthFilter === 'ALL' ? 'toutes-periodes' : monthFilter;
+
       const link = document.createElement("a");
       link.setAttribute("href", encodedUri);
-      link.setAttribute("download", `pointage_boutique_${new Date().toISOString().slice(0,10)}.csv`);
+      link.setAttribute("download", `pointage_${empPart}_${monthPart}.csv`);
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
+      showToast(`✅ Export généré (${filtered.length} pointage${filtered.length > 1 ? 's' : ''})`);
     }
 
     function showToast(msg) {
