@@ -2,12 +2,21 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pointage Boutique — Rayane & Mouloud</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Mode "application mobile" : ajout à l'écran d'accueil, plein écran, pas de zoom accidentel -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Pointage">
+  <meta name="theme-color" content="#1c1812">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAAGr0lEQVR4nO3dy29UVQDH8Xun82qnzxla2lIILcUQFqVSDCQuFIwRMBF1ZeLCjQm6kWj8R3AFK/8CEwgoxIUmJKagEEVAaQKWFrQPQltaOn3MdMYFEZtixJ7fuU+/n225M6dzvj33zr0zF7erPe8AphJBDwDRRkCQEBAkBAQJAUFCQJAQECQEBAkBQUJAkBAQJAQECQFBQkCQEBAkBAQJAUGSDPC5jx/tDvDZY+bYyeFAntf1+SOtROMDP2PyLyDS8Zk/GfkREOkEyOuMvA2IdELCu4w8fBdGPeHh3Vx4FRD1hI1HM2J/F0Y6IWd3d2Z5BaKe8LM7RzYDop6osDhTXMqAxFpALD/RYmu+7AREPVFkZdYsBEQ90aXPHcdAkKgBsfxEnTiDrECQSAGx/MSDMo+sQJCYB8TyEyfGs8kKBAkBQUJAkBgGxAFQ/JjNKSsQJAQECQFBQkCQEBAkBAQJAUFCQJAQECQEBAkBQUJAkBAQJAQECQFBQkCQEBAkBAQJAUES5H91YMW5y9Pnr8z4/7yu4ySTbqrGzaYTDbU1jXU1rU2pjnx6UyHdmU+7rv8jCkbkAwpK1XFK5WqpXC0uVabmyqt/VJdJbOvI7urO9XXXZVIxX+MJyL7iUuXaneK1O8XUBXd3b25/X1NHPh30oLxCQB4qrVQvDT26NPSovyd3ZF8+3xDDVzuGv1II/fTb/I3R4usvtLzc1xSzo6OY76HDo1SunhqcOvHleHGpEvRYbIr8CnRoT8uhPS3/+KNTg1Pf/vxwvQ94cKB5zQMWlyqPFlfmiiu3xhZv3l24M7FYqRqO9ua9heOn//jwcHtzfeRf+cdi8mt4qi6TqMsk2ppS2zqyr+1ufjBbPvvD1I+35s0qGp8ufXZm7OM3OxtqaywPNAjswtat0Jh875W2j4501GcNC3gwWz55bqK0YrqOhQkBGeppz37yVmdbU8ps87v3l85cnLI7pEAQkLlCY/KDw+21acPX8ML12eGJRbtD8h8BSQqNyXde2mC2bdVxTg9O2x2P/whI1d+T27m51mzb4YnFW2PRXoQIyIID/c3G2w7+OmdvIAEgIAu2d2Y7Ta92XR8pVoxPK4UAAdnxXJfhXmxxuTJyf8nuYPxEQHb0dmSNtx2dXLY4Ep8RkB2bW80/sDE5U7I4Ep8RkB0507PSjuNMz5ef/Y/CioDsSNW4qaThJzWWliN8fZ6ArMmafno10hfFCMiaBdOFJG26dIUBAdmxXK6WTReSjOnVtDCI8NBDZW5hxXjbQpQ/XEZAdoxOmp8MbG02/ExIGBCQHco10a1tGYsj8RkBWVB1nKF7C2bb5rKJrg0E9P92Y6R4/6Hh2eT+nlykvwdNQBZ8c3Xd3/14Yt+OBosj8R8BqS7enLttegC0Y3PtltYI778cAhKNT5e++O6B2bYJ13ljb97uePxHQObGp0snvhpfLhueP3z1+eZNhcjfdCHCp7CCNfT7wudfTxpfvujtyB4caLY6omAQ0LpNzpTOfj99dXje+BHaW9LvH9yYSET53ddfCOjZFpYrcwsrs8WV22OLv4wWRyaXqsLl8y2tmaOHNxp/myxsCGit81dmvLtn3q7u3Lv7N8TptmUE5JNMKnFkX/7FndE+6/M0AvKc6zoDvfVv7M035eJwO441CMhD6aQ7sL3+wK4m43swhB8B2ZfLJno7a/u21vV15yL9acP/goAMuY6TrHGTNW42nWis+/s+0V2FdEchHfNqViGgtZ6+xR3+RXzeTyIQBAQJAUFCQJAQECQEBAkBQUJAkBAQJAQECQFBQkCQEBAkBAQJAUFCQJAQECQEBAkBQUJAkBAQJAQESeS/1nPu8rTdeyE88+YKm1szn77dafEZI40VCBICgoSAICEgSAgIksi/Czu0p4V7IQSIFQgSAoKEgCAhIEgICBICgoSAICEgSAgIEgKChIAgISBICAgSAoKEgCAhIEgICBICgoSAICEgSAwDOnZy2O44EDizOWUFgoSAICEgSMwD4jAoToxnkxUIEikgFqF4UOaRFQgSNSAWoagTZ5AVCBILAbEIRZc+d3ZWIBqKIiuzZm0XRkPRYmu+OAaCxGZALEJRYXGmLK9ANBR+dufI7WrPW3y4J44f7fbiYaHw4s/bq2MglqKw8WhGPDyIpqHw8G4uvNqFrcbuLEBe/xn7EdBjZOQzf/YA/gX0GBn5wM+DB78DWo2YLArqiDPIgBADXMqAhIAgISBICAgSAoKEgCAhIEgICBICgoSAICEgSAgIEgKChIAgISBICAiSPwG6EoAqPZf+IAAAAABJRU5ErkJggg==">
+  <link rel="icon" href="data:image/png;base64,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">
   <style>
     :root {
       --ink: #1c1812;
@@ -121,12 +130,16 @@
         <p class="text-sm font-semibold text-[var(--ink)]">Date du pointage</p>
         <p class="text-xs text-[var(--muted)]">Aujourd'hui par défaut — changez la date pour marquer un jour oublié</p>
       </div>
-      <div class="flex items-center gap-2">
+      <div class="flex flex-wrap items-center gap-2">
         <input type="date" id="pointingDate" onchange="onPointingDateChange()"
           class="text-sm border border-[var(--line)] rounded-lg px-3 py-2 bg-[var(--card)] font-medium text-[var(--ink-soft)]">
         <button onclick="resetPointingDateToToday()"
           class="text-xs font-semibold text-[var(--brass)] hover:underline cursor-pointer whitespace-nowrap">
           Aujourd'hui
+        </button>
+        <button onclick="markEveryoneForSelectedDate()"
+          class="text-sm bg-[var(--ink)] hover:bg-[var(--ink-soft)] active:scale-[0.97] text-white font-semibold px-4 py-2 rounded-lg transition cursor-pointer whitespace-nowrap">
+          ⚡ Marquer tout le monde
         </button>
       </div>
     </section>
@@ -317,9 +330,10 @@
       return Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
     }
 
-    // Semaine impaire = Rayane assure le vendredi, semaine paire = Mouloud
+    // Semaine impaire = Mouloud assure le vendredi, semaine paire = Rayane
+    // (calé sur le vendredi 18 déc. 2026, semaine ISO 51 — confirmé travaillé par Mouloud)
     function getFridayEmployee(date) {
-      return getIsoWeekNumber(date) % 2 === 1 ? "Rayane" : "Mouloud";
+      return getIsoWeekNumber(date) % 2 === 1 ? "Mouloud" : "Rayane";
     }
 
     let logs = [];
@@ -485,25 +499,19 @@
     // =========================================================================
     // ACTIONS DE POINTAGE (MARQUER / ANNULER / SUPPRIMER)
     // =========================================================================
-    async function markWorkedDay(employee) {
-      const [y, m, d] = pointingDateIso.split('-').map(Number);
-      const targetDate = new Date(y, m - 1, d);
-      const shift = getShiftForEmployeeOnDate(employee, targetDate);
-      if (!shift) return;
-
-      const dateFormatted = targetDate.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
-
-      if (!confirm(`Marquer ${employee} comme ayant travaillé le ${dateFormatted} (${shift.label}) ?`)) return;
-
+    // Construit l'enregistrement complet (horaires déduits du planning) pour un employé/date/créneau donnés
+    function buildWorkedEntry(employee, dateIso, shift) {
+      const [y, m, d] = dateIso.split('-').map(Number);
       const [startH, startM] = shift.start.split(':').map(Number);
       const [endH, endM] = shift.end.split(':').map(Number);
       const startDate = new Date(y, m - 1, d, startH, startM, 0);
       const endDate = new Date(y, m - 1, d, endH, endM, 0);
       const durationMinutes = Math.round((endDate.getTime() - startDate.getTime()) / 60000);
+      const dateFormatted = startDate.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
 
-      const newEntry = {
+      return {
         employee,
-        dateIso: pointingDateIso,
+        dateIso,
         dateFormatted,
         shiftLabel: shift.label,
         shiftKey: shift.key,
@@ -513,15 +521,64 @@
         timestampOut: endDate.getTime(),
         durationMinutes
       };
+    }
+
+    async function sendWorkedEntry(entry) {
+      const res = await fetch(`${FIREBASE_DB_URL}/pointages.json`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(entry)
+      });
+      if (!res.ok) throw new Error("Erreur écriture Firebase");
+    }
+
+    function isAlreadyMarked(employee, dateIso, shift) {
+      return logs.some(l => l.employee === employee && l.dateIso === dateIso &&
+        (l.shiftKey ? l.shiftKey === shift.key : l.shiftLabel === shift.label));
+    }
+
+    // Marquage instantané : un seul tap, pas de popup, pour une expérience mobile fluide.
+    // Une erreur de tap se corrige immédiatement via le bouton "Annuler ce pointage" qui apparaît aussitôt.
+    async function markWorkedDay(employee) {
+      const [y, m, d] = pointingDateIso.split('-').map(Number);
+      const targetDate = new Date(y, m - 1, d);
+      const shift = getShiftForEmployeeOnDate(employee, targetDate);
+      if (!shift || isAlreadyMarked(employee, pointingDateIso, shift)) return;
+
+      const entry = buildWorkedEntry(employee, pointingDateIso, shift);
 
       try {
-        const res = await fetch(`${FIREBASE_DB_URL}/pointages.json`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(newEntry)
-        });
-        if (!res.ok) throw new Error("Erreur écriture Firebase");
-        showToast(`✅ ${employee} marqué comme travaillé le ${dateFormatted}`);
+        await sendWorkedEntry(entry);
+        showToast(`✅ ${employee} marqué — ${entry.dateFormatted}`);
+        await fetchLogs();
+      } catch (e) {
+        alert("Erreur de connexion à la base de données. Vérifiez votre internet et les règles Firebase.");
+      }
+    }
+
+    // Marque en un seul tap tous les employés prévus ce jour-là (pratique pour rattraper des jours oubliés)
+    async function markEveryoneForSelectedDate() {
+      const [y, m, d] = pointingDateIso.split('-').map(Number);
+      const targetDate = new Date(y, m - 1, d);
+      const toCreate = [];
+
+      ['Rayane', 'Mouloud'].forEach(employee => {
+        const shift = getShiftForEmployeeOnDate(employee, targetDate);
+        if (shift && !isAlreadyMarked(employee, pointingDateIso, shift)) {
+          toCreate.push(buildWorkedEntry(employee, pointingDateIso, shift));
+        }
+      });
+
+      if (toCreate.length === 0) {
+        showToast("Déjà marqué (ou personne prévu) pour cette date.");
+        return;
+      }
+
+      try {
+        for (const entry of toCreate) {
+          await sendWorkedEntry(entry);
+        }
+        showToast(`✅ ${toCreate.map(e => e.employee).join(' & ')} marqué(s) — ${toCreate[0].dateFormatted}`);
         await fetchLogs();
       } catch (e) {
         alert("Erreur de connexion à la base de données. Vérifiez votre internet et les règles Firebase.");
