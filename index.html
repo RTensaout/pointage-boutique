@@ -115,6 +115,22 @@
       </div>
     </section>
 
+    <!-- Pointing Date Selector -->
+    <section class="bg-[var(--card)] rounded-xl border border-[var(--line)] p-4 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <p class="text-sm font-semibold text-[var(--ink)]">Date du pointage</p>
+        <p class="text-xs text-[var(--muted)]">Aujourd'hui par défaut — changez la date pour marquer un jour oublié</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <input type="date" id="pointingDate" onchange="onPointingDateChange()"
+          class="text-sm border border-[var(--line)] rounded-lg px-3 py-2 bg-[var(--card)] font-medium text-[var(--ink-soft)]">
+        <button onclick="resetPointingDateToToday()"
+          class="text-xs font-semibold text-[var(--brass)] hover:underline cursor-pointer whitespace-nowrap">
+          Aujourd'hui
+        </button>
+      </div>
+    </section>
+
     <!-- Employee Pointage Cards -->
     <section class="grid grid-cols-1 md:grid-cols-2 gap-5">
 
@@ -128,28 +144,17 @@
               </div>
               <div>
                 <h3 class="font-display text-lg font-semibold text-[var(--ink)]">Rayane</h3>
-                <p id="rayaneShiftHint" class="text-xs text-[var(--muted)]">Créneau du jour : --</p>
+                <p id="rayaneShiftHint" class="text-xs text-[var(--muted)]">Aujourd'hui : --</p>
               </div>
             </div>
             <span id="rayaneStatusBadge" class="px-3 py-1 rounded-full text-xs font-semibold bg-[var(--line-soft)] text-[var(--muted)]">
               Hors poste
             </span>
           </div>
-
-          <div id="rayaneActiveInfo" class="bg-[var(--line-soft)] rounded-lg p-4 border border-[var(--line)] mb-5 text-sm text-[var(--ink-soft)]">
-            Aucun pointage actif pour le moment.
-          </div>
         </div>
 
-        <div class="px-6 pb-6 flex gap-3">
-          <button onclick="handleClockIn('Rayane')" id="btnInRayane"
-            class="flex-1 bg-[var(--rayane)] hover:brightness-110 active:scale-[0.99] text-white font-semibold py-3.5 px-4 rounded-lg transition flex items-center justify-center gap-2 cursor-pointer">
-            <span>▶</span> Pointer Entrée
-          </button>
-          <button onclick="handleClockOut('Rayane')" id="btnOutRayane" disabled
-            class="flex-1 bg-[var(--line-soft)] text-[var(--muted)] font-semibold py-3.5 px-4 rounded-lg transition flex items-center justify-center gap-2 cursor-not-allowed">
-            <span>⏹</span> Pointer Sortie
-          </button>
+        <div id="rayaneActionZone" class="px-6 pb-6">
+          <!-- Rempli dynamiquement selon la date sélectionnée -->
         </div>
       </div>
 
@@ -163,28 +168,17 @@
               </div>
               <div>
                 <h3 class="font-display text-lg font-semibold text-[var(--ink)]">Mouloud</h3>
-                <p id="mouloudShiftHint" class="text-xs text-[var(--muted)]">Créneau du jour : --</p>
+                <p id="mouloudShiftHint" class="text-xs text-[var(--muted)]">Aujourd'hui : --</p>
               </div>
             </div>
             <span id="mouloudStatusBadge" class="px-3 py-1 rounded-full text-xs font-semibold bg-[var(--line-soft)] text-[var(--muted)]">
               Hors poste
             </span>
           </div>
-
-          <div id="mouloudActiveInfo" class="bg-[var(--line-soft)] rounded-lg p-4 border border-[var(--line)] mb-5 text-sm text-[var(--ink-soft)]">
-            Aucun pointage actif pour le moment.
-          </div>
         </div>
 
-        <div class="px-6 pb-6 flex gap-3">
-          <button onclick="handleClockIn('Mouloud')" id="btnInMouloud"
-            class="flex-1 bg-[var(--mouloud)] hover:brightness-110 active:scale-[0.99] text-white font-semibold py-3.5 px-4 rounded-lg transition flex items-center justify-center gap-2 cursor-pointer">
-            <span>▶</span> Pointer Entrée
-          </button>
-          <button onclick="handleClockOut('Mouloud')" id="btnOutMouloud" disabled
-            class="flex-1 bg-[var(--line-soft)] text-[var(--muted)] font-semibold py-3.5 px-4 rounded-lg transition flex items-center justify-center gap-2 cursor-not-allowed">
-            <span>⏹</span> Pointer Sortie
-          </button>
+        <div id="mouloudActionZone" class="px-6 pb-6">
+          <!-- Rempli dynamiquement selon la date sélectionnée -->
         </div>
       </div>
 
@@ -242,16 +236,13 @@
               <th class="py-3.5 px-4 font-semibold">Date</th>
               <th class="py-3.5 px-4 font-semibold">Employé</th>
               <th class="py-3.5 px-4 font-semibold">Créneau</th>
-              <th class="py-3.5 px-4 font-semibold">Entrée</th>
-              <th class="py-3.5 px-4 font-semibold">Sortie</th>
               <th class="py-3.5 px-4 font-semibold">Durée</th>
-              <th class="py-3.5 px-4 font-semibold">Ponctualité</th>
               <th class="py-3.5 px-4 font-semibold text-right">Action</th>
             </tr>
           </thead>
           <tbody id="historyTableBody" class="divide-y divide-[var(--line-soft)] text-sm">
             <tr>
-              <td colspan="8" class="py-8 text-center text-[var(--muted)]">Chargement des pointages...</td>
+              <td colspan="5" class="py-8 text-center text-[var(--muted)]">Chargement des pointages...</td>
             </tr>
           </tbody>
         </table>
@@ -397,8 +388,8 @@
 
         const rayaneShift = sched.morning.name === "Rayane" ? "Matin (09:00 – 14:00)" : "Après-midi (14:00 – 19:30)";
         const mouloudShift = sched.morning.name === "Mouloud" ? "Matin (09:00 – 14:00)" : "Après-midi (14:00 – 19:30)";
-        document.getElementById('rayaneShiftHint').textContent = `Prévu : ${rayaneShift}`;
-        document.getElementById('mouloudShiftHint').textContent = `Prévu : ${mouloudShift}`;
+        document.getElementById('rayaneShiftHint').textContent = `Aujourd'hui : ${rayaneShift}`;
+        document.getElementById('mouloudShiftHint').textContent = `Aujourd'hui : ${mouloudShift}`;
       }
     }
 
@@ -449,64 +440,78 @@
     }
 
     // =========================================================================
-    // ACTIONS DE POINTAGE (ENTRÉE / SORTIE / SUPPRESSION)
+    // DATE DE POINTAGE SÉLECTIONNÉE (aujourd'hui par défaut, modifiable)
     // =========================================================================
-    function getPunctuality(now) {
-      const hour = now.getHours();
-      const mins = now.getMinutes();
-      const totalMins = hour * 60 + mins;
-      const day = now.getDay();
+    let pointingDateIso = new Date().toISOString().split('T')[0];
 
-      // Déterminer l'heure théorique la plus proche (09:00 le matin, 14:00 l'après-midi et le vendredi)
-      let targetMins = 9 * 60; // 09:00
-      let shiftLabel = "Matin (09h–14h)";
-
-      if (day === 5) {
-        targetMins = 14 * 60; // 14:00
-        shiftLabel = "Vendredi (14h–19h30)";
-      } else if (hour >= 12) {
-        targetMins = 14 * 60; // 14:00
-        shiftLabel = "Après-midi (14h–19h30)";
-      }
-
-      const diff = totalMins - targetMins;
-      let status = "À l'heure";
-      if (diff > 5) {
-        status = `Retard (+${diff} min)`;
-      } else if (diff < -10) {
-        status = `En avance (${Math.abs(diff)} min)`;
-      }
-
-      return { shiftLabel, status };
-    }
-
-    async function handleClockIn(employee) {
-      // Vérifier s'il a déjà un pointage en cours
-      const active = logs.find(l => l.employee === employee && !l.timeOut);
-      if (active) {
-        showToast(`${employee} est déjà en poste depuis ${active.timeIn} !`);
+    function onPointingDateChange() {
+      const input = document.getElementById('pointingDate');
+      const val = input.value;
+      const todayIso = new Date().toISOString().split('T')[0];
+      if (!val) return;
+      if (val > todayIso) {
+        showToast("Impossible de pointer une date future.");
+        input.value = pointingDateIso;
         return;
       }
+      pointingDateIso = val;
+      updateUI();
+    }
 
-      if (!confirm(`Confirmer le pointage d'ENTRÉE pour ${employee} maintenant ?`)) return;
+    function resetPointingDateToToday() {
+      pointingDateIso = new Date().toISOString().split('T')[0];
+      document.getElementById('pointingDate').value = pointingDateIso;
+      updateUI();
+    }
 
-      const now = new Date();
-      const dateIso = now.toISOString().split('T')[0];
-      const dateFormatted = now.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
-      const timeIn = now.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
-      const { shiftLabel, status } = getPunctuality(now);
+    // Détermine le créneau théorique d'un employé pour une date donnée, d'après le planning.
+    // Retourne null si l'employé est au repos ce jour-là (cas du vendredi hors de son tour).
+    function getShiftForEmployeeOnDate(employee, date) {
+      const dayIndex = date.getDay();
+
+      if (dayIndex === 5) {
+        const onDuty = getFridayEmployee(date);
+        if (onDuty !== employee) return null;
+        return { key: 'friday', label: 'Vendredi (14h00 – 19h30)', start: '14:00', end: '19:30' };
+      }
+
+      const sched = WEEKLY_SCHEDULE[dayIndex];
+      if (sched.morning.name === employee) {
+        return { key: 'morning', label: 'Matin (09h00 – 14h00)', start: '09:00', end: '14:00' };
+      }
+      return { key: 'afternoon', label: 'Après-midi (14h00 – 19h30)', start: '14:00', end: '19:30' };
+    }
+
+    // =========================================================================
+    // ACTIONS DE POINTAGE (MARQUER / ANNULER / SUPPRIMER)
+    // =========================================================================
+    async function markWorkedDay(employee) {
+      const [y, m, d] = pointingDateIso.split('-').map(Number);
+      const targetDate = new Date(y, m - 1, d);
+      const shift = getShiftForEmployeeOnDate(employee, targetDate);
+      if (!shift) return;
+
+      const dateFormatted = targetDate.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+
+      if (!confirm(`Marquer ${employee} comme ayant travaillé le ${dateFormatted} (${shift.label}) ?`)) return;
+
+      const [startH, startM] = shift.start.split(':').map(Number);
+      const [endH, endM] = shift.end.split(':').map(Number);
+      const startDate = new Date(y, m - 1, d, startH, startM, 0);
+      const endDate = new Date(y, m - 1, d, endH, endM, 0);
+      const durationMinutes = Math.round((endDate.getTime() - startDate.getTime()) / 60000);
 
       const newEntry = {
         employee,
-        dateIso,
+        dateIso: pointingDateIso,
         dateFormatted,
-        shiftLabel,
-        timeIn,
-        timestampIn: now.getTime(),
-        timeOut: null,
-        timestampOut: null,
-        durationMinutes: 0,
-        punctuality: status
+        shiftLabel: shift.label,
+        shiftKey: shift.key,
+        timeIn: shift.start,
+        timestampIn: startDate.getTime(),
+        timeOut: shift.end,
+        timestampOut: endDate.getTime(),
+        durationMinutes
       };
 
       try {
@@ -516,38 +521,10 @@
           body: JSON.stringify(newEntry)
         });
         if (!res.ok) throw new Error("Erreur écriture Firebase");
-        showToast(`✅ Entrée pointée pour ${employee} à ${timeIn}`);
+        showToast(`✅ ${employee} marqué comme travaillé le ${dateFormatted}`);
         await fetchLogs();
       } catch (e) {
         alert("Erreur de connexion à la base de données. Vérifiez votre internet et les règles Firebase.");
-      }
-    }
-
-    async function handleClockOut(employee) {
-      const active = logs.find(l => l.employee === employee && !l.timeOut);
-      if (!active) return;
-
-      if (!confirm(`Confirmer le pointage de SORTIE pour ${employee} maintenant ?`)) return;
-
-      const now = new Date();
-      const timeOut = now.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
-      const durationMinutes = Math.max(1, Math.round((now.getTime() - active.timestampIn) / 60000));
-
-      try {
-        const res = await fetch(`${FIREBASE_DB_URL}/pointages/${active.firebaseKey}.json`, {
-          method: 'PATCH',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            timeOut,
-            timestampOut: now.getTime(),
-            durationMinutes
-          })
-        });
-        if (!res.ok) throw new Error("Erreur mise à jour Firebase");
-        showToast(`👋 Sortie pointée pour ${employee} à ${timeOut}`);
-        await fetchLogs();
-      } catch (e) {
-        alert("Erreur lors de l'enregistrement de la sortie.");
       }
     }
 
@@ -575,53 +552,57 @@
     }
 
     function updateEmployeeCard(employee) {
-      const active = logs.find(l => l.employee === employee && !l.timeOut);
       const isRayane = employee === 'Rayane';
-
       const badge = document.getElementById(isRayane ? 'rayaneStatusBadge' : 'mouloudStatusBadge');
-      const info = document.getElementById(isRayane ? 'rayaneActiveInfo' : 'mouloudActiveInfo');
-      const btnIn = document.getElementById(isRayane ? 'btnInRayane' : 'btnInMouloud');
-      const btnOut = document.getElementById(isRayane ? 'btnOutRayane' : 'btnOutMouloud');
+      const zone = document.getElementById(isRayane ? 'rayaneActionZone' : 'mouloudActionZone');
 
-      if (active) {
-        badge.textContent = "🟢 En poste";
-        badge.className = "px-3 py-1 rounded-full text-xs font-semibold bg-[var(--success-soft)] text-[var(--success)]";
-        info.innerHTML = `
-          <div class="flex items-center justify-between">
-            <span class="font-semibold text-[var(--ink)]">Pointé le ${active.dateFormatted}</span>
-            <span class="text-xs font-semibold px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--line)] text-[var(--ink-soft)]">${active.punctuality}</span>
-          </div>
-          <p class="mt-1 text-[var(--ink-soft)]">Arrivée enregistrée à <strong class="text-[var(--ink)]">${active.timeIn}</strong> (${active.shiftLabel})</p>
-        `;
-        info.className = "bg-[var(--success-soft)] rounded-lg p-4 border border-[var(--success-soft)] mb-5 text-sm";
+      const [y, m, d] = pointingDateIso.split('-').map(Number);
+      const targetDate = new Date(y, m - 1, d);
+      const dateFormatted = targetDate.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+      const todayIso = new Date().toISOString().split('T')[0];
+      const isToday = pointingDateIso === todayIso;
 
-        btnIn.disabled = true;
-        btnIn.className = "flex-1 bg-[var(--line-soft)] text-[var(--muted)] font-semibold py-3.5 px-4 rounded-lg flex items-center justify-center gap-2 cursor-not-allowed";
+      const shift = getShiftForEmployeeOnDate(employee, targetDate);
 
-        btnOut.disabled = false;
-        btnOut.className = "flex-1 bg-[var(--danger)] hover:brightness-110 active:scale-[0.99] text-white font-semibold py-3.5 px-4 rounded-lg transition flex items-center justify-center gap-2 cursor-pointer";
-      } else {
-        badge.textContent = "Hors poste";
+      if (!shift) {
+        badge.textContent = "Repos";
         badge.className = "px-3 py-1 rounded-full text-xs font-semibold bg-[var(--line-soft)] text-[var(--muted)]";
+        zone.innerHTML = `
+          <div class="bg-[var(--line-soft)] rounded-lg p-4 border border-[var(--line)] text-sm text-[var(--ink-soft)]">
+            Repos ${isToday ? "aujourd'hui" : `le ${dateFormatted}`} (vendredi réservé à l'autre employé).
+          </div>
+        `;
+        return;
+      }
 
-        // Chercher le dernier pointage terminé aujourd'hui
-        const todayIso = new Date().toISOString().split('T')[0];
-        const lastToday = logs.find(l => l.employee === employee && l.dateIso === todayIso && l.timeOut);
+      const existing = logs.find(l => l.employee === employee && l.dateIso === pointingDateIso &&
+        (l.shiftKey ? l.shiftKey === shift.key : l.shiftLabel === shift.label));
 
-        if (lastToday) {
-          info.innerHTML = `Dernier créneau aujourd'hui : <strong>${lastToday.timeIn} → ${lastToday.timeOut}</strong> (${formatMinutes(lastToday.durationMinutes)})`;
-        } else {
-          info.textContent = "Aucun pointage actif pour le moment.";
-        }
-        info.className = "bg-[var(--line-soft)] rounded-lg p-4 border border-[var(--line)] mb-5 text-sm text-[var(--ink-soft)]";
-
-        btnIn.disabled = false;
-        btnIn.className = isRayane
-          ? "flex-1 bg-[var(--rayane)] hover:brightness-110 active:scale-[0.99] text-white font-semibold py-3.5 px-4 rounded-lg transition flex items-center justify-center gap-2 cursor-pointer"
-          : "flex-1 bg-[var(--mouloud)] hover:brightness-110 active:scale-[0.99] text-white font-semibold py-3.5 px-4 rounded-lg transition flex items-center justify-center gap-2 cursor-pointer";
-
-        btnOut.disabled = true;
-        btnOut.className = "flex-1 bg-[var(--line-soft)] text-[var(--muted)] font-semibold py-3.5 px-4 rounded-lg flex items-center justify-center gap-2 cursor-not-allowed";
+      if (existing) {
+        badge.textContent = "✅ Marqué";
+        badge.className = "px-3 py-1 rounded-full text-xs font-semibold bg-[var(--success-soft)] text-[var(--success)]";
+        zone.innerHTML = `
+          <div class="bg-[var(--success-soft)] rounded-lg p-4 border border-[var(--success-soft)] text-sm mb-3">
+            <span class="font-semibold text-[var(--ink)]">Travaillé ${isToday ? "aujourd'hui" : `le ${dateFormatted}`}</span>
+            <p class="mt-1 text-[var(--ink-soft)]">${shift.label}</p>
+          </div>
+          <button onclick="deleteLog('${existing.firebaseKey}', '${employee}', '${dateFormatted}')"
+            class="w-full bg-[var(--line-soft)] hover:bg-[var(--danger-soft)] hover:text-[var(--danger)] text-[var(--muted)] font-semibold py-3 px-4 rounded-lg transition cursor-pointer">
+            Annuler ce pointage
+          </button>
+        `;
+      } else {
+        badge.textContent = isToday ? "Hors poste" : "Non marqué";
+        badge.className = "px-3 py-1 rounded-full text-xs font-semibold bg-[var(--line-soft)] text-[var(--muted)]";
+        zone.innerHTML = `
+          <div class="bg-[var(--line-soft)] rounded-lg p-4 border border-[var(--line)] text-sm text-[var(--ink-soft)] mb-3">
+            ${isToday ? "Créneau prévu aujourd'hui" : `Créneau du ${dateFormatted}`} : <strong class="text-[var(--ink)]">${shift.label}</strong>
+          </div>
+          <button onclick="markWorkedDay('${employee}')"
+            class="w-full ${isRayane ? 'bg-[var(--rayane)]' : 'bg-[var(--mouloud)]'} hover:brightness-110 active:scale-[0.99] text-white font-semibold py-3.5 px-4 rounded-lg transition cursor-pointer">
+            ✅ Marquer comme travaillé
+          </button>
+        `;
       }
     }
 
@@ -700,7 +681,7 @@
       if (filtered.length === 0) {
         tbody.innerHTML = `
           <tr>
-            <td colspan="8" class="py-8 text-center text-[var(--muted)]">Aucun pointage pour cette période.</td>
+            <td colspan="5" class="py-8 text-center text-[var(--muted)]">Aucun pointage pour cette période.</td>
           </tr>
         `;
         return;
@@ -711,26 +692,12 @@
           ? `<span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-[var(--rayane-soft)] text-[var(--rayane)]">Rayane</span>`
           : `<span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-[var(--mouloud-soft)] text-[var(--mouloud)]">Mouloud</span>`;
 
-        const isLate = item.punctuality && item.punctuality.startsWith('Retard');
-        const puncBadge = isLate
-          ? `<span class="px-2.5 py-1 rounded-md text-xs font-medium bg-[var(--danger-soft)] text-[var(--danger)]">${item.punctuality}</span>`
-          : `<span class="px-2.5 py-1 rounded-md text-xs font-medium bg-[var(--success-soft)] text-[var(--success)]">${item.punctuality || "À l'heure"}</span>`;
-
-        const outDisplay = item.timeOut
-          ? `<span class="font-semibold text-[var(--ink)]">${item.timeOut}</span>`
-          : `<span class="text-xs font-semibold text-[var(--pending)] bg-[var(--pending-soft)] px-2 py-1 rounded">En cours...</span>`;
-
-        const durDisplay = item.timeOut ? formatMinutes(item.durationMinutes) : '--';
-
         return `
           <tr class="hover:bg-[var(--line-soft)]/70 transition">
             <td class="py-3.5 px-4 font-medium text-[var(--ink-soft)] whitespace-nowrap">${item.dateFormatted}</td>
             <td class="py-3.5 px-4 whitespace-nowrap">${empBadge}</td>
             <td class="py-3.5 px-4 text-[var(--muted)] whitespace-nowrap">${item.shiftLabel}</td>
-            <td class="py-3.5 px-4 font-semibold text-[var(--ink)] whitespace-nowrap">${item.timeIn}</td>
-            <td class="py-3.5 px-4 whitespace-nowrap">${outDisplay}</td>
-            <td class="py-3.5 px-4 font-medium text-[var(--ink-soft)] whitespace-nowrap">${durDisplay}</td>
-            <td class="py-3.5 px-4 whitespace-nowrap">${puncBadge}</td>
+            <td class="py-3.5 px-4 font-medium text-[var(--ink-soft)] whitespace-nowrap">${formatMinutes(item.durationMinutes || 0)}</td>
             <td class="py-3.5 px-4 text-right whitespace-nowrap">
               <button onclick="deleteLog('${item.firebaseKey}', '${item.employee}', '${item.dateFormatted}')"
                 class="text-xs text-[var(--muted)] hover:text-[var(--danger)] font-semibold px-2 py-1 rounded transition cursor-pointer" title="Supprimer">
@@ -756,15 +723,12 @@
         showToast("Aucune donnée à exporter pour ce filtre.");
         return;
       }
-      const headers = ["Date", "Employé", "Créneau", "Heure Entrée", "Heure Sortie", "Durée (min)", "Ponctualité"];
+      const headers = ["Date", "Employé", "Créneau", "Durée (min)"];
       const rows = filtered.map(l => [
         `"${l.dateFormatted}"`,
         `"${l.employee}"`,
         `"${l.shiftLabel}"`,
-        `"${l.timeIn}"`,
-        `"${l.timeOut || 'En cours'}"`,
-        l.durationMinutes || 0,
-        `"${l.punctuality}"`
+        l.durationMinutes || 0
       ]);
 
       const csvContent = "data:text/csv;charset=utf-8,\uFEFF"
@@ -796,6 +760,8 @@
     }
 
     // Initialisation au chargement + rafraîchissement automatique toutes les 5 secondes
+    document.getElementById('pointingDate').value = pointingDateIso;
+    document.getElementById('pointingDate').max = pointingDateIso;
     updateClock();
     renderTodaySchedule();
     setInterval(updateClock, 1000);
